@@ -3,15 +3,14 @@
 This is a summary of the main milestones. The full, version-by-version detail is in
 [`CHANGELOG.md`](https://github.com/seguidodoblado/joseflix-request/blob/main/CHANGELOG.md) in the repository.
 
-## Current version: 1.1.0 (2026-10-05)
+## Current version: 1.1.1 (2026-12-22)
 
-Interface in Spanish and English, with **Settings → Language…**, and a System, Light or Dark theme with system
-symbolic icons. The code moves from a single file to a package (`src/joseflix_request/`, with the interface in
-`ui/`), the Debian package installs in `/usr/share/joseflix-request` and passes lintian with no errors, and the
-application ID is `io.github.seguidodoblado.JoseflixRequest`. There are 46 tests, continuous integration and a
-deployment that only leaves the release as a draft if CI passes. The privacy policy, the community documents in
-Spanish and English are added and the license is GPL-3.0 or later. `config.json`, which stores the TMDB token, now
-has 600 permissions.
+Three bugs fixed: restoring the oldest backup when the backups folder is full no longer deletes it before
+restoring it; renaming a requester to a name that already exists now merges the two instead of raising an
+integrity error; and the title is escaped when building the request editor's heading markup, so a title with "&"
+(e.g. "Law & Order") no longer leaves it blank. Also, automated interface tests on the real window (49 tests in
+total), the logo moves to `src/joseflix_request/assets/`, and `CONTRIBUTING`, `PRIVACY`, `README`, `SECURITY` and
+`SUPPORT` each become a single bilingual file.
 
 ## Main milestones
 
@@ -25,5 +24,7 @@ has 600 permissions.
 - **1.0.3-1** — "About" with the standard GNOME window.
 - **1.1.0** — Spanish/English interface, system theme, Debian-compliant packaging, real application ID, tests, CI and
   CD, privacy and GPL-3.0-or-later license.
+- **1.1.1** — Three bugs fixed (backups, merging requesters, title with "&"), automated interface tests, logo in
+  `assets/` and bilingual community documents in a single file.
 
 See also: [Troubleshooting](en-01-7-troubleshooting).

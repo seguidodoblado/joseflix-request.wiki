@@ -3,14 +3,14 @@
 Este es un resumen de los hitos principales. El detalle completo, versión a versión, está en
 [`CHANGELOG.md`](https://github.com/seguidodoblado/joseflix-request/blob/main/CHANGELOG.md) del repositorio.
 
-## Versión actual: 1.1.0 (2026-10-05)
+## Versión actual: 1.1.1 (2026-12-22)
 
-Interfaz en español e inglés, con **Ajustes → Idioma…**, y tema Sistema, Claro u Oscuro con iconos simbólicos del
-sistema. El código pasa de un único fichero a un paquete (`src/joseflix_request/`, con la interfaz en `ui/`), el
-paquete Debian se instala en `/usr/share/joseflix-request` y pasa lintian sin errores, y el identificador de la
-aplicación es `io.github.seguidodoblado.JoseflixRequest`. Hay 46 pruebas, integración continua y un despliegue que
-solo deja la release en borrador si el CI pasa. Se añaden la política de privacidad, los documentos de comunidad en
-español e inglés y la licencia es GPL-3.0 o posterior. `config.json`, que guarda el token de TMDB, pasa a permisos 600.
+Tres fallos corregidos: restaurar la copia de seguridad más antigua con la carpeta de copias llena ya no la borra
+antes de restaurarla; renombrar un peticionario a un nombre que ya existe fusiona ambos en lugar de lanzar un error
+de integridad; y el título se escapa al construir el marcado de la cabecera de la ficha, así que un título con «&»
+(como «Law & Order») ya no la deja en blanco. Además, pruebas automáticas de la interfaz sobre la ventana real
+(49 pruebas en total), el logotipo pasa a `src/joseflix_request/assets/`, y `CONTRIBUTING`, `PRIVACY`, `README`,
+`SECURITY` y `SUPPORT` pasan a ser un único fichero bilingüe cada uno.
 
 ## Hitos principales
 
@@ -25,5 +25,7 @@ español e inglés y la licencia es GPL-3.0 o posterior. `config.json`, que guar
 - **1.0.3-1** — «Acerca de» con la ventana estándar de GNOME.
 - **1.1.0** — Idioma español/inglés, tema del sistema, paquete conforme a Debian, identificador real, pruebas, CI y
   CD, privacidad y licencia GPL-3.0 o posterior.
+- **1.1.1** — Tres fallos corregidos (copias de seguridad, fusión de peticionarios, título con «&»), pruebas
+  automáticas de la interfaz, logotipo en `assets/` y documentos de comunidad bilingües en un único fichero.
 
 Ver también: [Solución de problemas](es-01-7-solucion-problemas).

@@ -33,9 +33,10 @@ src/joseflix_request/
 
 ```
 tests/                 # pytest: settings and backups, database, TMDB, keys, theme and i18n
+└── gui/               # automated tests on the real window, isolated (own X server, D-Bus, no network)
 pyproject.toml         # dependencies, pytest (pythonpath=src) and ruff (line length 100)
 .github/workflows/
-├── ci.yml             # ruff, pytest (under xvfb) and .deb + lintian; also reusable (workflow_call)
+├── ci.yml             # three jobs: ruff + pytest, isolated GUI tests (own Xvfb/D-Bus) and .deb + lintian; also reusable (workflow_call)
 └── cd.yml             # when a vX.Y.Z tag is pushed: runs CI and, if it passes, publishes the CI's .deb as a draft
 build-deb.sh           # builds the .deb (checks version consistency, compiles i18n)
 debian/                # control, rules, changelog, copyright, postinst, .desktop, launcher and manual pages
